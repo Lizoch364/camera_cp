@@ -60,7 +60,6 @@ class CameraFragment : Fragment(R.layout.camera_fragment){
         cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA
 
         imageCaptureExecutor = Executors.newSingleThreadExecutor()
-//        cameraPermissionResult.launch(android.Manifest.permission.CAMERA)
 
         checkPermissions()
 
@@ -100,20 +99,6 @@ class CameraFragment : Fragment(R.layout.camera_fragment){
         imageCaptureExecutor.shutdown()
     }
 
-//    @RequiresApi(Build.VERSION_CODES.M)
-//    private val cameraPermissionResult =
-//        registerForActivityResult(ActivityResultContracts.RequestPermission()) { permissionGranted ->
-//            if (permissionGranted) {
-//                startCamera()
-//            } else {
-//                Snackbar.make(
-//                    binding.root,
-//                    "The camera permission is necessary",
-//                    Snackbar.LENGTH_INDEFINITE
-//                ).show()
-//            }
-//        }
-
     private fun startCamera() {
         val preview = Preview.Builder().build().also {
             it.setSurfaceProvider(binding.preview.surfaceProvider)
@@ -141,7 +126,6 @@ class CameraFragment : Fragment(R.layout.camera_fragment){
             val fileName = "PHOTO_${System.currentTimeMillis()}.jpg"
             val file = File(context.externalMediaDirs.firstOrNull(), fileName)
             val outputFileOptions = ImageCapture.OutputFileOptions.Builder(file).build()
-            //setMetadata(metadata)
             it.takePicture(
                 outputFileOptions,
                 imageCaptureExecutor,
@@ -178,7 +162,7 @@ class CameraFragment : Fragment(R.layout.camera_fragment){
         try {
             val meteringAction = FocusMeteringAction.Builder(point,
                 FocusMeteringAction.FLAG_AF)
-                .setAutoCancelDuration(3, TimeUnit.SECONDS)
+                .setAutoCancelDuration(10, TimeUnit.MILLISECONDS)
                 .build()
 
             cameraControl.startFocusAndMetering(meteringAction)
@@ -206,7 +190,7 @@ class CameraFragment : Fragment(R.layout.camera_fragment){
 
         focusView.postDelayed({
             binding.preview.removeView(focusView)
-        }, 500)
+        }, 1500)
     }
 
     private fun setupPinchToZoom() {
